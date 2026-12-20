@@ -1,0 +1,367 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.navbar {
+  background: #ffffff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #94a3b8;
+  cursor: pointer;
+}
+
+.print-btn {
+  background: #0f172a;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.editor {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.editor h3 {
+  margin-bottom: 14px;
+}
+
+.editor label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #475569;
+}
+
+.editor input,
+.editor textarea {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+
+.skill-form {
+  display: flex;
+  gap: 8px;
+}
+
+.skill-form input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.skill-form button {
+  padding: 8px 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag {
+  background: #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.tag button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+.sheet {
+  background: #ffffff;
+  padding: 40px;
+  min-height: 700px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.sheet-header {
+  border-bottom: 3px solid #2563eb;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.sheet-header h1 {
+  font-size: 2rem;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 4px 0 10px;
+}
+
+.contacts {
+  display: flex;
+  gap: 20px;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.sheet-block {
+  margin-bottom: 24px;
+}
+
+.sheet-block h3 {
+  text-transform: uppercase;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.preview-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  border: 1.5px solid;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .main-grid {
+    display: block;
+    padding: 0;
+  }
+  .sheet {
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 3px solid #2563eb;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2563eb;
+  flex-shrink: 0;
+}
+
+/* Явна область Drag & Drop, коли фото немає */
+.dropzone-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 120px;
+  border: 2px dashed #94a3b8;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  padding: 16px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.dropzone-box:hover,
+.dropzone-box.dragging {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.dropzone-icon {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.dropzone-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.dropzone-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Картка кадрування, коли фото завантажене */
+.photo-cropper-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.crop-circle,
+.avatar-wrapper {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #2563eb;
+  flex-shrink: 0;
+  position: relative;
+  background: #e2e8f0;
+}
+
+.crop-circle {
+  cursor: grab;
+  user-select: none;
+}
+
+.crop-circle:active {
+  cursor: grabbing;
+}
+
+.crop-circle img,
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+.crop-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.crop-hint {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.zoom-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  gap: 4px;
+}
+
+.zoom-label input[type='range'] {
+  margin-bottom: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Помітна кнопка видалення фото */
+.btn-delete-photo {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+}
+
+.btn-delete-photo:hover {
+  background-color: #fecaca;
+}
+
+@page {
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    margin: 12mm;
+  }
+  iframe,
+  a[href*="codesandbox.io"],
+  .no-print {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  .main-grid {
+    display: block;
+    padding: 0;
+  }
+  .sheet {
+    box-shadow: none;
+    padding: 0;
+    min-height: auto;
+  }
+}
